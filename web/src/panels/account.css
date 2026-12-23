@@ -1,0 +1,122 @@
+/* Panel "account": status, equity, three flat risk meters, payout. */
+
+.acct {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+  padding: var(--s3);
+}
+
+.acct-status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s2);
+}
+
+.acct-equity {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: var(--s3);
+  border-bottom: 1px solid var(--line-subtle);
+}
+.acct-big {
+  font-size: var(--fs-2xl);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  align-self: flex-start;
+}
+.acct-pnl {
+  font-size: var(--fs-md);
+  color: var(--text-2);
+  white-space: pre;
+}
+.acct-pnl.up {
+  color: var(--ok);
+}
+.acct-pnl.down {
+  color: var(--crit);
+}
+.acct-equity .note {
+  margin-top: var(--s1);
+}
+
+/* meters */
+.acct-meters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+.meter {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  cursor: help;
+}
+.meter-head,
+.meter-foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s2);
+}
+.meter-label {
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+  white-space: nowrap;
+}
+.meter-left {
+  color: var(--text);
+  white-space: nowrap;
+}
+.meter-foot {
+  flex-wrap: wrap;
+  row-gap: 0;
+  color: var(--text-3);
+}
+.meter-foot .num {
+  font-size: var(--fs-xs);
+  white-space: nowrap;
+}
+.meter-bar {
+  position: relative;
+  height: 6px;
+  background: var(--inset);
+  border: 1px solid var(--line-subtle);
+  overflow: hidden;
+}
+.meter-fill {
+  height: 100%;
+  width: 0;
+  background: var(--text-3);
+  transition: width 300ms ease-out;
+}
+.meter[data-tone="warn"] .meter-fill {
+  background: var(--warn);
+}
+.meter[data-tone="crit"] .meter-fill {
+  background: var(--crit);
+}
+.meter[data-tone="ok"] .meter-fill {
+  background: var(--ok);
+}
+
+/* payout */
+.acct-payout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  padding-top: var(--s3);
+  border-top: 1px solid var(--line-subtle);
+}
+.acct-payout .kvg-v.up,
+.acct-payout .up {
+  color: var(--ok);
+}
+.acct-pay {
+  width: 100%;
+  margin-top: var(--s1);
+}

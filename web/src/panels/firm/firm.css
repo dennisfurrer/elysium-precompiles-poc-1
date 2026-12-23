@@ -1,0 +1,117 @@
+/* Firm page panels: facts, the create-account form and the accounts table. */
+
+/* facts */
+.firm-facts {
+  max-width: 1080px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s2) var(--s6);
+}
+@media (min-width: 760px) {
+  .firm-facts {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  }
+  .firm-facts > .note {
+    grid-column: 1 / -1;
+  }
+}
+.firm-facts .note:empty {
+  display: none;
+}
+
+/* create form */
+.fc {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+.fc input {
+  width: 100%;
+}
+.fc input.mono {
+  font-size: var(--fs-sm);
+}
+.fc-gap {
+  margin-top: var(--s3);
+}
+.fc-row-end {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: calc(-1 * var(--s1));
+}
+.fc-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--s2) var(--s3);
+}
+.fc-grid input {
+  font-family: var(--mono);
+  font-size: var(--fs-sm);
+  text-align: right;
+}
+.fc-assets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1);
+  max-height: 168px;
+  overflow-y: auto;
+  padding: var(--s2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-input);
+  background: var(--inset);
+}
+.fc-asset {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  height: 24px;
+  padding: 0 var(--s2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-input);
+  background: transparent;
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  line-height: 22px;
+  cursor: pointer;
+}
+.fc-asset .num {
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+}
+.fc-asset:hover {
+  border-color: var(--line-strong);
+  color: var(--text);
+}
+.fc-asset.on {
+  background: var(--on);
+  border-color: var(--text-2);
+  color: var(--text);
+}
+.fc-submit {
+  width: 100%;
+  margin-top: var(--s2);
+}
+
+/* accounts table */
+.slab-body.pad.fa-body {
+  padding: 0;
+}
+.fa-note {
+  padding: var(--s2) var(--s3);
+  border-bottom: 1px solid var(--line-subtle);
+}
+.fa-msg:not(:empty) {
+  padding: 6px var(--s3);
+  border-bottom: 1px solid var(--line-subtle);
+}
+.fa-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--s1);
+}
+.fa-table td.fa-actions {
+  display: table-cell;
+}
+.fa-actions .btn + .btn {
+  margin-left: var(--s1);
+}

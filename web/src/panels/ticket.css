@@ -1,0 +1,337 @@
+/* Order ticket: 12 px padding, 12 px between groups, 32 px inputs and toggles, a 40 px submit
+   button. Green and red only for the side and for the check marks. */
+
+.tk {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  padding: var(--s3);
+}
+
+/* buy and sell toggle */
+.tk-side {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  height: 34px;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-btn);
+  background: var(--inset);
+}
+.tk-side-btn {
+  border: 0;
+  border-radius: var(--r-input);
+  background: transparent;
+  color: var(--text-2);
+  font-size: var(--fs-md);
+  font-weight: 600;
+  cursor: pointer;
+}
+.tk-side-btn:hover {
+  color: var(--text);
+}
+.tk-side-btn.buy[aria-pressed="true"] {
+  background: var(--ok);
+  color: var(--text-inverse);
+}
+.tk-side-btn.sell[aria-pressed="true"] {
+  background: var(--crit);
+  color: var(--text-inverse);
+}
+
+/* market and limit: underlined tabs */
+.tk-kind {
+  display: flex;
+  gap: var(--s4);
+  border-bottom: 1px solid var(--line-subtle);
+}
+.tk-kind button {
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  background: transparent;
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  cursor: pointer;
+}
+.tk-kind button:hover {
+  color: var(--text);
+}
+.tk-kind button[aria-pressed="true"] {
+  color: var(--text);
+  border-bottom-color: var(--text);
+}
+
+.tk-info {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s2);
+  font-size: var(--fs-xs);
+  color: var(--text-2);
+}
+.tk-info i {
+  font-style: normal;
+  color: var(--text-3);
+}
+.tk-info .num {
+  font-size: var(--fs-xs);
+  color: var(--text);
+}
+
+/* fields */
+.tk-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+}
+.tk-label {
+  font-size: var(--fs-xs);
+  color: var(--text-2);
+}
+.tk-input {
+  display: flex;
+  align-items: center;
+  height: 32px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-input);
+  background: var(--inset);
+}
+.tk-input:focus-within {
+  border-color: var(--line-strong);
+}
+.tk-input input {
+  flex: 1;
+  height: 30px;
+  border: 0;
+  background: transparent;
+  font-size: var(--fs-md);
+}
+.tk-unit {
+  padding: 0 var(--s2);
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+  white-space: nowrap;
+}
+.tk-suffix-btn {
+  height: 22px;
+  margin-right: 4px;
+  padding: 0 var(--s2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-input);
+  background: transparent;
+  color: var(--text-2);
+  font-size: var(--fs-xs);
+  cursor: pointer;
+}
+.tk-suffix-btn:hover {
+  color: var(--text);
+  border-color: var(--line-strong);
+}
+.tk-pcts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--s1);
+}
+.tk-pct {
+  height: 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-input);
+  background: transparent;
+  color: var(--text-2);
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+  cursor: pointer;
+}
+.tk-pct:hover:not(:disabled) {
+  color: var(--text);
+  border-color: var(--line-strong);
+}
+.tk-pct:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.tk-hint {
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+}
+.tk-hint:empty {
+  display: none;
+}
+.tk-tif {
+  align-self: flex-start;
+}
+.tk-check {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+  cursor: pointer;
+}
+
+/* summary */
+.tk-sum {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--s2) 0;
+  border-top: 1px solid var(--line-subtle);
+  border-bottom: 1px solid var(--line-subtle);
+}
+.tk-sum-row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s2);
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+}
+.tk-sum-row .num {
+  font-size: var(--fs-xs);
+  color: var(--text);
+  text-align: right;
+}
+.tk-sum-row .num.down {
+  color: var(--crit);
+}
+
+/* buttons */
+.tk-actions {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--s2);
+}
+.tk-actions .btn {
+  height: 40px;
+}
+.tk-submit {
+  font-size: var(--fs-md);
+  font-weight: 600;
+}
+.tk-submit:disabled {
+  opacity: 1;
+  background: var(--inset);
+  border-color: var(--line);
+  color: var(--text-2);
+}
+
+/* contract checks */
+.tk-checks {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--r-input);
+  background: var(--inset);
+}
+.tk-block-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 28px;
+  padding: 0 var(--s2);
+  border-bottom: 1px solid var(--line-subtle);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--text-2);
+}
+.tk-verdict {
+  font-weight: 500;
+}
+.tk-checks-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tk-check-row {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  grid-template-areas:
+    "mark name"
+    ". val";
+  column-gap: var(--s2);
+  padding: 5px var(--s2);
+  border-bottom: 1px solid var(--line-subtle);
+  font-size: var(--fs-xs);
+}
+.tk-check-row:last-child {
+  border-bottom: 0;
+}
+.tk-mark {
+  grid-area: mark;
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  margin-top: 1px;
+  border-radius: 7px;
+}
+.tk-mark svg {
+  width: 10px;
+  height: 10px;
+}
+.tk-mark.ok {
+  background: var(--ok-dim);
+  color: var(--ok);
+}
+.tk-mark.fail {
+  background: var(--crit-dim);
+  color: var(--crit);
+}
+.tk-mark.skip,
+.tk-mark.unknown {
+  background: var(--on);
+  color: var(--text-3);
+}
+.tk-check-name {
+  grid-area: name;
+  color: var(--text);
+}
+.tk-check-row.skip .tk-check-name,
+.tk-check-row.unknown .tk-check-name {
+  color: var(--text-2);
+}
+.tk-check-val {
+  grid-area: val;
+  font-size: var(--fs-xs) !important;
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+.tk-check-row.fail .tk-check-val {
+  color: var(--crit);
+}
+.tk-check-val i {
+  font-style: normal;
+  color: var(--text-3);
+}
+
+/* contract call */
+.tk-call {
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--r-input);
+  background: var(--inset);
+}
+.tk-call summary {
+  height: 28px;
+  padding: 0 var(--s2);
+  line-height: 28px;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--text-2);
+  cursor: pointer;
+}
+.tk-call summary:hover {
+  color: var(--text);
+}
+.tk-call-code {
+  margin: 0;
+  padding: var(--s2);
+  border-top: 1px solid var(--line-subtle);
+  overflow-x: auto;
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+  line-height: 1.6;
+  color: var(--text);
+}

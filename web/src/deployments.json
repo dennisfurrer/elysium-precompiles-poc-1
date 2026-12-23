@@ -1,0 +1,25 @@
+{
+  "chainId": 99801,
+  "propFirm": "0xc77c4c5D33c02279c5dC4259332DdA4705F62c9B",
+  "reportedState": "0xEaB63D461856fA2c8F0aDc85686b4377bca4B57f",
+  "payoutToken": "0xe81659B49D025896E8b90776f14063A2B4817FBc",
+  "block": 37516749,
+  "desks": [
+    {
+      "id": "hypercore",
+      "name": "HyperCore desk",
+      "propFirm": "0xFCBC7C538ffcE7b65e89fb0B1BE4B6C6BEB28BDc",
+      "venue": "hypercore",
+      "hl": "testnet",
+      "block": 37522800
+    },
+    {
+      "id": "paper",
+      "name": "Paper desk",
+      "propFirm": "0xc77c4c5D33c02279c5dC4259332DdA4705F62c9B",
+      "venue": "paper",
+      "hl": "mainnet",
+      "block": 37516749
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+/* Panel "feed": EL1Read status with an age sparkline, the account snapshot and its checks. */
+
+.feed {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+  padding: var(--s3);
+}
+.feed-sec {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+.feed-sec + .feed-sec {
+  padding-top: var(--s4);
+  border-top: 1px solid var(--line-subtle);
+}
+.feed-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+}
+.feed-head .sec-label {
+  margin: 0;
+}
+
+.feed-age-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s2);
+}
+.feed-age {
+  font-size: var(--fs-xl);
+  font-weight: 500;
+  color: var(--text);
+}
+.feed-age.down {
+  color: var(--crit);
+}
+.feed-age-k {
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+}
+
+.feed-spark-wrap {
+  height: 40px;
+  background: var(--inset);
+  border: 1px solid var(--line-subtle);
+}
+.feed-spark {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.feed-line {
+  stroke: var(--text-2);
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+}
+.feed-limit {
+  stroke: var(--warn);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+  opacity: 0.7;
+}
+.feed-spark-scale {
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+  white-space: pre;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.feed-snap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+.feed-checks {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line-subtle);
+  background: var(--inset);
+}
+.feed-check {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 40px;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 28px;
+  padding: 0 var(--s2);
+  border-bottom: 1px solid var(--line-subtle);
+  font-size: var(--fs-sm);
+}
+.feed-check:last-child {
+  border-bottom: 0;
+}
+.feed-check-k {
+  color: var(--text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.feed-check .num {
+  text-align: right;
+  white-space: nowrap;
+}
+.feed-tag {
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  text-align: right;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+.feed-tag.ok {
+  color: var(--ok);
+}
+.feed-tag.crit {
+  color: var(--crit);
+}
+
+.feed-foot {
+  padding-top: var(--s3);
+  border-top: 1px solid var(--line-subtle);
+  word-break: break-word;
+}

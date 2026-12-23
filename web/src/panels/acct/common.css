@@ -1,0 +1,90 @@
+/* Pieces shared by the account, bottom, feed and firm panels. */
+
+/* label and value rows: label left, mono value right, hairline between rows */
+.kvg {
+  display: flex;
+  flex-direction: column;
+}
+.kvg-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s3);
+  min-height: 26px;
+  padding: var(--s1) 0;
+  border-bottom: 1px solid var(--line-subtle);
+  font-size: var(--fs-sm);
+}
+.kvg-row:last-child {
+  border-bottom: 0;
+}
+.kvg-k {
+  color: var(--text-2);
+  white-space: nowrap;
+}
+.kvg-v {
+  font-family: var(--mono);
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  text-align: right;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* section label inside a panel body */
+.sec-label {
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  color: var(--text-3);
+  margin: 0 0 var(--s1);
+}
+
+/* one muted line of explanation */
+.note {
+  margin: 0;
+  font-size: var(--fs-xs);
+  line-height: 1.5;
+  color: var(--text-3);
+}
+.note.warn {
+  color: var(--warn);
+}
+
+/* the replay note in place of write actions */
+.ro-note {
+  font-size: var(--fs-xs);
+  color: var(--cyan);
+}
+
+/* role tag in the activity list */
+.role {
+  display: inline-block;
+  min-width: 52px;
+  font-size: var(--fs-xs);
+  color: var(--text-2);
+}
+.role.trader {
+  color: var(--text);
+}
+
+/* the selected row of a table */
+.table tr.sel td {
+  background: var(--on);
+}
+.table tr.click {
+  cursor: pointer;
+}
+.table td.side-buy,
+.table td.up {
+  color: var(--ok);
+}
+.table td.side-sell,
+.table td.down {
+  color: var(--crit);
+}
+.table td .btn.small {
+  height: 22px;
+}

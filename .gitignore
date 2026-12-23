@@ -1,0 +1,11 @@
+.env
+*.secret
+node_modules/
+dist/
+target/
+contracts/out/
+cache/
+broadcast/
+keeper-state*.json
+keeper-state*.json.tmp
+.DS_Store

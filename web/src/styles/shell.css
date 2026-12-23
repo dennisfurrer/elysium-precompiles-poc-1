@@ -1,0 +1,365 @@
+/* The shell: the top bar, the panel grid and the panel slab. A panel is a slab raised off the
+   floor: a lit top edge, a dark keyline around it, square corners, a 36 px head. */
+
+body {
+  background: var(--floor);
+}
+#app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* top bar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s3);
+  min-height: var(--topbar-h);
+  padding: var(--s2) var(--s3);
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 1px 0 var(--keyline);
+}
+.wordmark {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s2);
+  margin-right: var(--s2);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.wordmark b {
+  font-size: var(--fs-md);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.wordmark span {
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+}
+.topbar .spacer {
+  flex: 1;
+}
+.topbar select.account-pick {
+  width: 220px;
+  font-family: var(--mono);
+  font-size: var(--fs-sm);
+}
+.status-chips {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 var(--s2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-btn);
+  font-size: var(--fs-xs);
+  color: var(--text-2);
+  white-space: nowrap;
+}
+.chip b {
+  font-family: var(--mono);
+  font-weight: 500;
+  color: var(--text);
+}
+.chip .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--text-3);
+}
+.chip.ok .dot {
+  background: var(--ok);
+}
+.chip.warn .dot {
+  background: var(--warn);
+}
+.chip.crit .dot {
+  background: var(--crit);
+}
+
+/* wallet menu */
+.wallet {
+  position: relative;
+}
+.wallet-btn.connected {
+  color: var(--text);
+  font-family: var(--mono);
+}
+.menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 60;
+  width: 300px;
+  padding: var(--s3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  background: var(--raised);
+  border: 1px solid var(--raised-edge);
+  border-top-color: var(--raised-lit);
+  box-shadow: 0 0 0 1px var(--keyline), 0 16px 40px -8px rgba(0, 0, 0, 0.8);
+}
+.menu-title {
+  font-weight: 600;
+}
+.menu-addr {
+  word-break: break-all;
+  color: var(--text-2);
+  text-decoration: none;
+}
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  height: 36px;
+  padding: 0 var(--s2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-btn);
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+}
+.menu-item:hover {
+  border-color: var(--line-strong);
+}
+.menu-icon {
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+  background: var(--on);
+  font-size: var(--fs-xs);
+}
+.menu-actions {
+  display: flex;
+  gap: var(--s2);
+}
+
+/* replay strip: shown while the page reads a past block */
+.replay-strip {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding: 6px var(--s3);
+  background: color-mix(in srgb, var(--cyan) 8%, var(--bg));
+  border-bottom: 1px solid color-mix(in srgb, var(--cyan) 30%, transparent);
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+}
+.replay-strip b {
+  color: var(--cyan);
+  font-weight: 600;
+}
+
+/* pages */
+.page {
+  flex: 1;
+  min-height: 0;
+}
+
+/* the trade grid */
+.grid {
+  display: grid;
+  gap: 4px;
+  padding: 4px;
+  background: var(--floor);
+}
+.grid-trade {
+  height: calc(100vh - var(--topbar-h) - var(--strip-h, 0px));
+  grid-template-columns: 232px minmax(0, 1fr) 272px 320px;
+  grid-template-rows: minmax(0, 1.3fr) minmax(0, 1fr);
+  grid-template-areas:
+    "markets chart book ticket"
+    "account bottom bottom feed";
+}
+.grid-firm {
+  min-height: calc(100vh - var(--topbar-h) - var(--strip-h, 0px));
+  grid-template-columns: minmax(0, 1fr) 360px;
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas:
+    "firm-facts firm-create"
+    "firm-accounts firm-create";
+  align-content: start;
+}
+
+[data-panel="markets"] { grid-area: markets; }
+[data-panel="chart"] { grid-area: chart; }
+[data-panel="book"] { grid-area: book; }
+[data-panel="ticket"] { grid-area: ticket; }
+[data-panel="account"] { grid-area: account; }
+[data-panel="bottom"] { grid-area: bottom; }
+[data-panel="feed"] { grid-area: feed; }
+[data-panel="firm-facts"] { grid-area: firm-facts; }
+[data-panel="firm-create"] { grid-area: firm-create; }
+[data-panel="firm-accounts"] { grid-area: firm-accounts; }
+
+@media (max-width: 1279px) {
+  .grid-trade {
+    height: auto;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    grid-template-rows: none;
+    grid-auto-rows: auto;
+    grid-template-areas:
+      "chart ticket"
+      "chart book"
+      "bottom feed"
+      "account markets";
+  }
+  .slab[data-panel="chart"] { min-height: 480px; }
+  .slab[data-panel="bottom"] { min-height: 320px; }
+  .slab[data-panel="book"] { min-height: 300px; }
+  .slab[data-panel="markets"] { min-height: 240px; }
+}
+@media (max-width: 759px) {
+  .topbar select.account-pick {
+    width: 100%;
+    order: 10;
+  }
+  .status-chips {
+    order: 11;
+    width: 100%;
+    overflow-x: auto;
+  }
+  .grid-trade,
+  .grid-firm {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: none;
+  }
+  .grid > .slab {
+    grid-area: auto !important;
+  }
+  .slab[data-panel="chart"] { min-height: 360px; order: 1; }
+  [data-panel="ticket"] { order: 2; }
+  [data-panel="account"] { order: 3; }
+  .slab[data-panel="bottom"] { order: 4; min-height: 300px; }
+  [data-panel="feed"] { order: 5; }
+  [data-panel="book"] { order: 6; }
+  [data-panel="markets"] { order: 7; }
+  .wide-only {
+    display: none;
+  }
+}
+
+/* the slab */
+.slab {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: linear-gradient(180deg, var(--slab-top), var(--panel) 120px);
+  border: 1px solid var(--slab-edge);
+  border-top-color: var(--slab-lit);
+  box-shadow: 0 0 0 1px var(--keyline);
+  overflow: hidden;
+}
+.slab-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  height: 36px;
+  padding: 0 var(--s2) 0 var(--s3);
+  border-bottom: 1px solid var(--slab-edge);
+  box-shadow: 0 1px 0 var(--keyline);
+}
+.slab-title {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+}
+.slab-sub {
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.slab-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--s1);
+}
+.slab-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  position: relative;
+}
+.slab-body.pad {
+  padding: var(--s3);
+}
+
+/* head tabs (bottom panel) */
+.tabs {
+  display: flex;
+  align-items: stretch;
+  height: 100%;
+  gap: var(--s1);
+}
+.tabs button {
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  padding: 0 var(--s2);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.tabs button:hover {
+  color: var(--text);
+}
+.tabs button[aria-selected="true"] {
+  color: var(--text);
+  border-bottom-color: var(--text);
+}
+.tabs .count {
+  margin-left: 4px;
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+}
+
+/* raised card and well inside a slab */
+.raised {
+  background: var(--raised);
+  border: 1px solid var(--raised-edge);
+  border-top-color: var(--raised-lit);
+  box-shadow: 0 1px 0 var(--keyline);
+}
+.well {
+  background: var(--well);
+  border: 1px solid var(--well-edge);
+  border-top-color: var(--keyline);
+  border-bottom-color: var(--well-lip);
+}
+
+/* flash on a value that just changed */
+@keyframes flash-up {
+  from { background: var(--ok-dim); }
+}
+@keyframes flash-down {
+  from { background: var(--crit-dim); }
+}
+.flash-up {
+  animation: flash-up 900ms ease-out;
+}
+.flash-down {
+  animation: flash-down 900ms ease-out;
+}

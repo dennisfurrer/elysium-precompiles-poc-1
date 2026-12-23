@@ -1,0 +1,670 @@
+[
+  {
+    "hash": "0x8ea370a30940d48f277cab869633eea2174ae4ec84d83316f19433f04edc617c",
+    "block": "37516959",
+    "from": "0x582528641b1eb420c57a335a747b374cd36d885d",
+    "to": "0xc77c4c5d33c02279c5dc4259332dda4705f62c9b",
+    "fn": "createAccount",
+    "events": [
+      {
+        "target": "firm1",
+        "name": "AccountCreated",
+        "args": {
+          "account": "0x7C4572c0C90d9a8513856687D4cf64F9c25F121F",
+          "trader": "0xdBb529cd3Bd69fC04B9d19A5BE83C8cbe0301F1d",
+          "coreAccount": "0x3c30200362cD0a79279C353e281b3eEdf36288d1"
+        }
+      }
+    ]
+  },
+  {
+    "hash": "0x6866bcae807550d4ef4d967acbd3c38cac16383e9d40012db79379de67469562",
+    "block": "37517924",
+    "from": "0xe5af2d06f514ae895f35a44d1cebb46116fe5451",
+    "to": "0x7c4572c0c90d9a8513856687d4cf64f9c25f121f",
+    "fn": "sync",
+    "events": [
+      {
+        "target": "acct1",
+        "name": "Activated",
+        "args": {
+          "startEquity": "100000000000",
+          "coreHeight": "822794048"
+        }
+      }
+    ]
+  },
+  {
+    "hash": "0xdfe20b937dfe09f08d99b177eec9e1a82b0415343fef066f31a1c90a222d9a1d",
+    "block": "37518011",
+    "from": "0xdbb529cd3bd69fc04b9d19a5be83c8cbe0301f1d",
+    "to": "0x7c4572c0c90d9a8513856687d4cf64f9c25f121f",
+    "fn": "placeOrder",
+    "events": [
+      {
+        "target": "acct1",
+        "name": "OrderIntent",
+        "args": {
+          "nonce": "1",
+          "asset": 0,
+          "isBuy": true,
+          "limitPx": "4519300000000",
+          "sz": "20000000",
+          "reduceOnly": false,
+          "tif": 4,
+          "coreHeight": "822794537"
+        }
+      }
+    ]
+  },
+  {
+    "hash": "0xbe789fe85894dcb326456406a6ecaf45327e0b61f41fda824748f35628acac38",
+    "block": "37518020",
+    "from": "0xe5af2d06f514ae895f35a44d1cebb46116fe5451",
+    "to": "0x7c4572c0c90d9a8513856687d4cf64f9c25f121f",
+    "fn": "reportResult",
+    "events": [
+      {
+        "target": "acct1",
+        "name": "OrderResult",
+        "args": {
+          "nonce": "1",
+          "result": 2,
+          "oid": "1",
+          "filledSz": "20000000",
+          "avgPx": "4473500000000",
+          "note": ""
+        }
+      }
+    ]
+  },
+  {
+    "hash": "0x3003428795e1242a12996d2fc1822651034ec00cb27cbb6127fa889450738e5b",
+    "block": "37518069",
+    "from": "0xdbb529cd3bd69fc04b9d19a5be83c8cbe0301f1d",
+    "to": "0x7c4572c0c90d9a8513856687d4cf64f9c25f121f",
+    "fn": "placeOrder",
+    "events": [
+      {
+        "target": "acct1",
+        "name": "OrderIntent",
+        "args": {
+          "nonce": "2",
+          "asset": 0,
+          "isBuy": true,
+          "limitPx": "4000000000000",
+          "sz": "10000000",
+          "reduceOnly": false,
+          "tif": 2,
+          "coreHeight": "822794904"
+        }
+      }
+    ]
+  },
+  {
+    "hash": "0x2ef355019eb587351adf0edb9431edf551083232a3d020e630b8ef0ae5d57f10",
+    "block": "37518074",
+    "from": "0xe5af2d06f514ae895f35a44d1cebb46116fe5451",
+    "to": "0x7c4572c0c90d9a8513856687d4cf64f9c25f121f",
+    "fn": "reportResult",
+    "events": [
+      {
+        "target": "acct1",
+        "name": "OrderResult",
+        "args": {
+          "nonce": "2",
+          "result": 1,
+          "oid": "2",
+          "filledSz": "0",
+          "avgPx": "0",
+          "note": ""
+        }
+      }
+    ]
+  },
+  {
+    "hash": "0xcadc6cb65f92343259bf0ab58aea79712631f4cb9a2b3f8545db2051e314afc7",
+    "block": "37518120",
+    "from": "0xdbb529cd3bd69fc04b9d19a5be83c8cbe0301f1d",
+    "to": "0x7c4572c0c90d9a8513856687d4cf64f9c25f121f",
+    "fn": "cancelOrder",
+    "events": [
+      {
+        "target": "acct1",
+        "name": "CancelIntent",
+        "args": {
+          "nonce": "3",
+          "asset": 0,
+          "oid": "2"
+        }
+      }
+    ]
+  },
+  {
+    "hash": "0x34e4d194838d485d7b6459f930eaf8695e65aee31c2e11d3bdb33baef8a7038a",
+    "block": "37518130",
+    "from": "0xe5af2d06f514ae895f35a44d1cebb46116fe5451",
+    "to": "0x7c4572c0c90d9a8513856687d4cf64f9c25f121f",
+    "fn": "reportResult",
+    "events": [
+      {
+        "target": "acct1",
+        "name": "OrderResult",
+        "args": {
+          "nonce": "3",
+          "result": 5,
+          "oid": "0",
+          "filledSz": "0",
+          "avgPx": "0",
+          "note": "cancelled"
+        }
+      }
+    ]
+  },
+  {
+    "hash": "0x0dfda5ab49bb43ba04d97b3ff2de24585ae8b19bcfdcc98ffe81a028d613798b",
+    "block": "37518136",
+    "from": "0xe5af2d06f514ae895f35a44d1cebb46116fe5451",
+    "to": "0x7c4572c0c90d9a8513856687d4cf64f9c25f121f",
+    "fn": "reportResult",
+    "events": [
+      {
+        "target": "acct1",
+        "name": "OrderResult",
+        "args": {
+          "nonce": "2",
+          "result": 4,
+          "oid": "2",
+          "filledSz": "0",
+          "avgPx": "0",
+          "note": "canceled"
+        }
+      }
+    ]
+  },
+  {
+    "hash": "0xc9d96ef58c8b7e655eedffaa264f661d0769b60b366d06d3a550d767eac5012c",
+    "block": "37518154",
+    "from": "0xdbb529cd3bd69fc04b9d19a5be83c8cbe0301f1d",
+    "to": "0x7c4572c0c90d9a8513856687d4cf64f9c25f121f",
+    "fn": "placeOrder",
+    "events": [
+      {
+        "target": "acct1",
+        "name": "OrderIntent",
+        "args": {
+          "nonce": "4",
+          "asset": 0,
+          "isBuy": false,
+          "limitPx": "4430900000000",
+          "sz": "20000000",
+          "reduceOnly": true,
+          "tif": 4,
+          "coreHeight": "822795373"
+        }
+      }
+    ]
+  },
+  {
+    "hash": "0x144b69e54f69a16f3700994dad306dac8cf9da35276da1b1346baca91666ab7a",
+    "block": "37518172",
+    "from": "0xe5af2d06f514ae895f35a44d1cebb46116fe5451",
+    "to": "0x7c4572c0c90d9a8513856687d4cf64f9c25f121f",
+    "fn": "reportResult",
+    "events": [
+      {
+        "target": "acct1",
+        "name": "OrderResult",
+        "args": {
+          "nonce": "4",
+          "result": 2,
+          "oid": "3",
+          "filledSz": "20000000",
+          "avgPx": "4476200000000",
+          "note": ""
+        }
+      }
+    ]
+  },
+  {
+    "hash": "0xef9e00115b987e46f7ab314266785f23a1fa3292859149a7f875efac9e6b2f0c",
+    "block": "37518240",
+    "from": "0x582528641b1eb420c57a335a747b374cd36d885d",
+    "to": "0xc77c4c5d33c02279c5dc4259332dda4705f62c9b",
+    "fn": "createAccount",
+    "events": [
+      {
+        "target": "firm1",
+        "name": "AccountCreated",
+        "args": {
+          "account": "0xb8a46451fb4089ba1d71f7b3f23e1215CA688Cd3",
+          "trader": "0xdBb529cd3Bd69fC04B9d19A5BE83C8cbe0301F1d",
+          "coreAccount": "0x2247862b6e0B5DB303605031cf6D60F8bAfb1347"
+        }
+      }
+    ]
+  },
+  {
+    "hash": "0x94b2647d2fcdf6a254c33cd0e03bd1a0a2c6e464b860eab84686e0397ebe0e25",
+    "block": "37518262",
+    "from": "0xe5af2d06f514ae895f35a44d1cebb46116fe5451",
+    "to": "0xb8a46451fb4089ba1d71f7b3f23e1215ca688cd3",
+    "fn": "sync",
+    "events": [
+      {
+        "target": "acct2",
+        "name": "Activated",
+        "args": {
+          "startEquity": "100000000000",
+          "coreHeight": "822796120"
+        }
+      }
+    ]
+  },
+  {
+    "hash": "0xed25885376ab2730cd0fa8f8e370cc30be06fb5e3bcaa9e3aa72255b2fe8e496",
+    "block": "37518297",
+    "from": "0xdbb529cd3bd69fc04b9d19a5be83c8cbe0301f1d",
+    "to": "0xb8a46451fb4089ba1d71f7b3f23e1215ca688cd3",
+    "fn": "placeOrder",
+    "events": [
+      {
+        "target": "acct2",
+        "name": "OrderIntent",
+        "args": {
+          "nonce": "1",
+          "asset": 0,
+          "isBuy": true,
+          "limitPx": "4521800000000",
+          "sz": "90000000",
+          "reduceOnly": false,
+          "tif": 4,
+          "coreHeight": "822796381"
+        }
+      }
+    ]
+  },
+  {
+    "hash": "0x86b6cbfe39c546ad080a365ad529f3c001a0a7cdee7f361a4205ad0df759e32f",
+    "block": "37518310",
+    "from": "0xe5af2d06f514ae895f35a44d1cebb46116fe5451",
+    "to": "0xb8a46451fb4089ba1d71f7b3f23e1215ca688cd3",
+    "fn": "reportResult",
+    "events": [
+      {
+        "target": "acct2",
+        "name": "OrderResult",
+        "args": {
+          "nonce": "1",
+          "result": 2,
+          "oid": "4",
+          "filledSz": "90000000",
+          "avgPx": "4475715581111",
+          "note": ""
+        }
+      }
+    ]
+  },
+  {
+    "hash": "0x05bf2f8786212e4683ecdc1e68058db1687fdf8d3d75e186db8f16158b9c1458",
+    "block": "37518327",
+    "from": "0xe5af2d06f514ae895f35a44d1cebb46116fe5451",
+    "to": "0xb8a46451fb4089ba1d71f7b3f23e1215ca688cd3",
+    "fn": "sync",
+    "events": [
+      {
+        "target": "acct2",
+        "name": "CloseAll",
+        "args": {
+          "nonce": "2",
+          "reason": 1,
+          "equity": "99986233121",
+          "coreHeight": "822796588"
+        }
+      }
+    ]
+  },
+  {
+    "hash": "0x7809c8db3236a270d29fa2da670d79f02bb8265abe017f2ac1b33475c0984566",
+    "block": "37518338",
+    "from": "0xe5af2d06f514ae895f35a44d1cebb46116fe5451",
+    "to": "0xb8a46451fb4089ba1d71f7b3f23e1215ca688cd3",
+    "fn": "reportResult",
+    "events": [
+      {
+        "target": "acct2",
+        "name": "OrderResult",
+        "args": {
+          "nonce": "2",
+          "result": 5,
+          "oid": "0",
+          "filledSz": "0",
+          "avgPx": "0",
+          "note": "cancelled 0 orders, sent 1 close orders, 0 positions left"
+        }
+      }
+    ]
+  },
+  {
+    "hash": "0x4b13d651d7d8eecf898c23347fa112de1acff3992e4b29401498b861f1ce8f52",
+    "block": "37518351",
+    "from": "0xe5af2d06f514ae895f35a44d1cebb46116fe5451",
+    "to": "0xb8a46451fb4089ba1d71f7b3f23e1215ca688cd3",
+    "fn": "confirmClosed",
+    "events": [
+      {
+        "target": "acct2",
+        "name": "Closed",
+        "args": {
+          "equity": "99971702891",
+          "coreHeight": "822796794"
+        }
+      }
+    ]
+  },
+  {
+    "hash": "0xb89e7df5e27d3cdd6160e6f8e4b9459befb558f758a1ec9758134b0b19a081c4",
+    "block": "37522932",
+    "from": "0x582528641b1eb420c57a335a747b374cd36d885d",
+    "to": "0xfcbc7c538ffce7b65e89fb0b1be4b6c6beb28bdc",
+    "fn": "createAccount",
+    "events": [
+      {
+        "target": "firm2",
+        "name": "AccountCreated",
+        "args": {
+          "account": "0xf29f2949d629F37581710634Df81Fa068ECd66b2",
+          "trader": "0xdBb529cd3Bd69fC04B9d19A5BE83C8cbe0301F1d",
+          "coreAccount": "0x66105E19d7B7c0c0393026cD8D847EA90E2Ff529"
+        }
+      }
+    ]
+  },
+  {
+    "hash": "0x672fb229e111ddfaa2e4a49f9bde8f8b8c08934339e7bbb5218f00dbff10a921",
+    "block": "37523002",
+    "from": "0xe5af2d06f514ae895f35a44d1cebb46116fe5451",
+    "to": "0xf29f2949d629f37581710634df81fa068ecd66b2",
+    "fn": "sync",
+    "events": [
+      {
+        "target": "acct3",
+        "name": "Activated",
+        "args": {
+          "startEquity": "1985000000",
+          "coreHeight": "822830676"
+        }
+      }
+    ]
+  },
+  {
+    "hash": "0xf2dc3804ed0e977ef16d7f98b6fd8c9bef79c82f7cbf00d8c30b3fab097d1121",
+    "block": "37523032",
+    "from": "0xdbb529cd3bd69fc04b9d19a5be83c8cbe0301f1d",
+    "to": "0xf29f2949d629f37581710634df81fa068ecd66b2",
+    "fn": "placeOrder",
+    "events": [
+      {
+        "target": "acct3",
+        "name": "OrderIntent",
+        "args": {
+          "nonce": "1",
+          "asset": 4,
+          "isBuy": true,
+          "limitPx": "148220000000",
+          "sz": "10000000",
+          "reduceOnly": false,
+          "tif": 4,
+          "coreHeight": "822830952"
+        }
+      }
+    ]
+  },
+  {
+    "hash": "0x45a81eeacf70a5107eb5e8d486741a853b6320af9649cd918765fa59a2977aab",
+    "block": "37523048",
+    "from": "0xe5af2d06f514ae895f35a44d1cebb46116fe5451",
+    "to": "0xf29f2949d629f37581710634df81fa068ecd66b2",
+    "fn": "reportResult",
+    "events": [
+      {
+        "target": "acct3",
+        "name": "OrderResult",
+        "args": {
+          "nonce": "1",
+          "result": 2,
+          "oid": "67579275825",
+          "filledSz": "10000000",
+          "avgPx": "146899000000",
+          "note": ""
+        }
+      }
+    ]
+  },
+  {
+    "hash": "0x1d9f63210d1ad148ad3d5fda49c39513f0bcde10409fb6c61b2b7ad9ac4d3b34",
+    "block": "37523075",
+    "from": "0xdbb529cd3bd69fc04b9d19a5be83c8cbe0301f1d",
+    "to": "0xf29f2949d629f37581710634df81fa068ecd66b2",
+    "fn": "placeOrder",
+    "events": [
+      {
+        "target": "acct3",
+        "name": "OrderIntent",
+        "args": {
+          "nonce": "2",
+          "asset": 4,
+          "isBuy": true,
+          "limitPx": "140000000000",
+          "sz": "1000000",
+          "reduceOnly": false,
+          "tif": 2,
+          "coreHeight": "822831292"
+        }
+      }
+    ]
+  },
+  {
+    "hash": "0x45116670cfc80334bc2d70ce81e0f2f9c5c27c50514be30699be1037d216311d",
+    "block": "37523090",
+    "from": "0xe5af2d06f514ae895f35a44d1cebb46116fe5451",
+    "to": "0xf29f2949d629f37581710634df81fa068ecd66b2",
+    "fn": "reportResult",
+    "events": [
+      {
+        "target": "acct3",
+        "name": "OrderResult",
+        "args": {
+          "nonce": "2",
+          "result": 1,
+          "oid": "67579293403",
+          "filledSz": "0",
+          "avgPx": "0",
+          "note": ""
+        }
+      }
+    ]
+  },
+  {
+    "hash": "0xb83c216afde15cbfbf727090acb3db6adb30ad8c2c99f04f65e229e52fce0521",
+    "block": "37523098",
+    "from": "0xdbb529cd3bd69fc04b9d19a5be83c8cbe0301f1d",
+    "to": "0xf29f2949d629f37581710634df81fa068ecd66b2",
+    "fn": "cancelOrder",
+    "events": [
+      {
+        "target": "acct3",
+        "name": "CancelIntent",
+        "args": {
+          "nonce": "3",
+          "asset": 4,
+          "oid": "67579293403"
+        }
+      }
+    ]
+  },
+  {
+    "hash": "0xcaf6ccf027f52ebc3b15e68477adcb368b90dabe4e309f157ebe730d3fc143ac",
+    "block": "37523105",
+    "from": "0xe5af2d06f514ae895f35a44d1cebb46116fe5451",
+    "to": "0xf29f2949d629f37581710634df81fa068ecd66b2",
+    "fn": "reportResult",
+    "events": [
+      {
+        "target": "acct3",
+        "name": "OrderResult",
+        "args": {
+          "nonce": "3",
+          "result": 5,
+          "oid": "0",
+          "filledSz": "0",
+          "avgPx": "0",
+          "note": "cancelled"
+        }
+      }
+    ]
+  },
+  {
+    "hash": "0x4abf497b0b446ae35a8f3f0c4d3be5f1046c509c54fddc043dd98394b536a5aa",
+    "block": "37523111",
+    "from": "0xe5af2d06f514ae895f35a44d1cebb46116fe5451",
+    "to": "0xf29f2949d629f37581710634df81fa068ecd66b2",
+    "fn": "reportResult",
+    "events": [
+      {
+        "target": "acct3",
+        "name": "OrderResult",
+        "args": {
+          "nonce": "2",
+          "result": 4,
+          "oid": "67579293403",
+          "filledSz": "0",
+          "avgPx": "0",
+          "note": "canceled"
+        }
+      }
+    ]
+  },
+  {
+    "hash": "0x38d67ed98ffac4a9df613cc914e7f7b7acb4f162e91655636c0f57a4198f8401",
+    "block": "37523152",
+    "from": "0xdbb529cd3bd69fc04b9d19a5be83c8cbe0301f1d",
+    "to": "0xf29f2949d629f37581710634df81fa068ecd66b2",
+    "fn": "placeOrder",
+    "events": [
+      {
+        "target": "acct3",
+        "name": "OrderIntent",
+        "args": {
+          "nonce": "4",
+          "asset": 4,
+          "isBuy": true,
+          "limitPx": "140000000000",
+          "sz": "1000000",
+          "reduceOnly": false,
+          "tif": 2,
+          "coreHeight": "822831881"
+        }
+      }
+    ]
+  },
+  {
+    "hash": "0x42bb03db3f8117c12a8b70f445ccdea22d3dd9c94649c0120894f5404301230a",
+    "block": "37523162",
+    "from": "0xe5af2d06f514ae895f35a44d1cebb46116fe5451",
+    "to": "0xf29f2949d629f37581710634df81fa068ecd66b2",
+    "fn": "reportResult",
+    "events": [
+      {
+        "target": "acct3",
+        "name": "OrderResult",
+        "args": {
+          "nonce": "4",
+          "result": 1,
+          "oid": "67579317547",
+          "filledSz": "0",
+          "avgPx": "0",
+          "note": ""
+        }
+      }
+    ]
+  },
+  {
+    "hash": "0x10e08ae8d8d907cd4918ee1b682325061685454b62c7a30a086533df8b0cfa3c",
+    "block": "37523177",
+    "from": "0x582528641b1eb420c57a335a747b374cd36d885d",
+    "to": "0xf29f2949d629f37581710634df81fa068ecd66b2",
+    "fn": "halt",
+    "events": [
+      {
+        "target": "acct3",
+        "name": "CloseAll",
+        "args": {
+          "nonce": "5",
+          "reason": 3,
+          "equity": "1984944527",
+          "coreHeight": "822832050"
+        }
+      }
+    ]
+  },
+  {
+    "hash": "0xb1d4042617580d91f67407b5bb51e7530ccb415c07861540973a0b34615814c6",
+    "block": "37523198",
+    "from": "0xe5af2d06f514ae895f35a44d1cebb46116fe5451",
+    "to": "0xf29f2949d629f37581710634df81fa068ecd66b2",
+    "fn": "reportResult",
+    "events": [
+      {
+        "target": "acct3",
+        "name": "OrderResult",
+        "args": {
+          "nonce": "5",
+          "result": 5,
+          "oid": "0",
+          "filledSz": "0",
+          "avgPx": "0",
+          "note": "cancelled 1 orders, sent 1 close orders, 0 positions left"
+        }
+      }
+    ]
+  },
+  {
+    "hash": "0x6495ebafeabaeb93b24cbe6a473758bb659026acfaa0107aec08efd2a9d27b04",
+    "block": "37523202",
+    "from": "0xe5af2d06f514ae895f35a44d1cebb46116fe5451",
+    "to": "0xf29f2949d629f37581710634df81fa068ecd66b2",
+    "fn": "reportResult",
+    "events": [
+      {
+        "target": "acct3",
+        "name": "OrderResult",
+        "args": {
+          "nonce": "4",
+          "result": 4,
+          "oid": "67579317547",
+          "filledSz": "0",
+          "avgPx": "0",
+          "note": "canceled"
+        }
+      }
+    ]
+  },
+  {
+    "hash": "0xb5a26b2ea55518278e6c0c5e981181f4156a7b9e307f2c0407c56d67440d6308",
+    "block": "37523210",
+    "from": "0xe5af2d06f514ae895f35a44d1cebb46116fe5451",
+    "to": "0xf29f2949d629f37581710634df81fa068ecd66b2",
+    "fn": "confirmClosed",
+    "events": [
+      {
+        "target": "acct3",
+        "name": "Closed",
+        "args": {
+          "equity": "1984888413",
+          "coreHeight": "822832328"
+        }
+      }
+    ]
+  }
+]

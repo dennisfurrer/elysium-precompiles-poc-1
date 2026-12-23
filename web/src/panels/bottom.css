@@ -1,0 +1,159 @@
+/* Panel "bottom": tabs in the head, dense tables in the body. */
+
+/* The tabs name the active view, so the title is kept for screen readers only. */
+.btm-head .slab-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.btm-head {
+  position: relative;
+  padding-left: var(--s1);
+}
+.btm-tabs {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.btm-tabs::-webkit-scrollbar {
+  display: none;
+}
+.btm-head .slab-sub {
+  flex: 1 1 0;
+  min-width: 0;
+  text-align: right;
+  padding-right: var(--s1);
+}
+
+.btm-msg:not(:empty) {
+  padding: 6px var(--s3);
+  border-bottom: 1px solid var(--line-subtle);
+}
+
+.btm-table td.num,
+.btm-table td .num {
+  font-size: var(--fs-sm);
+}
+.btm-table td b {
+  font-weight: 600;
+}
+.btm-table .up {
+  color: var(--ok);
+}
+.btm-table .down {
+  color: var(--crit);
+}
+.btm-table td .pill {
+  height: 18px;
+}
+
+/* HyperCore account summary above the positions table */
+.btm-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2) var(--s5);
+  padding: var(--s2) var(--s3);
+  border-bottom: 1px solid var(--line-subtle);
+}
+.btm-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.btm-stat-k {
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+}
+.btm-hl {
+  margin-left: auto;
+  font-size: var(--fs-xs);
+}
+
+/* activity rows */
+.btm-ev {
+  white-space: normal !important;
+  min-width: 280px;
+}
+.btm-ev-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--s2);
+  line-height: 1.5;
+}
+.btm-ev-title {
+  font-weight: 500;
+  color: var(--text);
+  white-space: nowrap;
+}
+.btm-ev-title.ok {
+  color: var(--ok);
+}
+.btm-ev-title.crit {
+  color: var(--crit);
+}
+.btm-ev-title.warn {
+  color: var(--warn);
+}
+.btm-ev-detail {
+  color: var(--text-2);
+}
+
+/* rules tab */
+.rules {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s4);
+  padding: var(--s3);
+}
+@media (min-width: 760px) {
+  .rules {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--s6);
+  }
+}
+.rules-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  min-width: 0;
+}
+.rules-col .kvg-row {
+  cursor: default;
+}
+.rules-gap {
+  margin-top: var(--s3);
+}
+.rules-assets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1);
+  margin-bottom: var(--s1);
+}
+.rules-asset {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  height: 24px;
+  padding: 0 var(--s2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-input);
+  font-size: var(--fs-sm);
+  line-height: 22px;
+}
+.rules-asset b {
+  font-weight: 600;
+}
+.rules-asset .num {
+  font-size: var(--fs-xs);
+}
+
+@media (max-width: 759px) {
+  .btm-head .slab-sub {
+    display: none;
+  }
+}

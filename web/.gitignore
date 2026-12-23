@@ -1,0 +1,4 @@
+node_modules
+dist
+scripts/out/*
+!scripts/out/txs.json

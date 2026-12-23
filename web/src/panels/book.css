@@ -1,0 +1,155 @@
+/* Order book panel: three columns (price, size, cumulative size), 20 px rows, asks above and
+   bids below a spread row. Depth bars are flat low-alpha fills anchored at the right edge. */
+
+.bk {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.bk-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  height: 20px;
+  padding: 0 var(--s3);
+  gap: var(--s2);
+}
+.bk-row > span {
+  position: relative;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.bk-row > span:first-of-type,
+.bk-row > .bk-px {
+  text-align: left;
+}
+.bk-head {
+  flex: none;
+  height: 26px;
+  border-bottom: 1px solid var(--line-subtle);
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+}
+.bk-side {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.bk-asks {
+  justify-content: flex-end;
+}
+.bk-level {
+  flex: none;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+}
+.bk-level:hover {
+  background: var(--hover);
+}
+.bk-level:hover .bk-px {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.bk-level .num {
+  font-size: var(--fs-sm);
+}
+.bk-level.ask .bk-px {
+  color: var(--crit);
+}
+.bk-level.bid .bk-px {
+  color: var(--ok);
+}
+.bk-depth {
+  position: absolute !important;
+  top: 1px;
+  bottom: 1px;
+  right: 0;
+  padding: 0;
+  pointer-events: none;
+}
+.bk-level.ask .bk-depth {
+  background: var(--crit-dim);
+}
+.bk-level.bid .bk-depth {
+  background: var(--ok-dim);
+}
+/* a level where the account has a resting order */
+.bk-level.mine::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 7px;
+  width: 6px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--text);
+}
+
+.bk-spread {
+  flex: none;
+  display: flex;
+  align-items: baseline;
+  gap: var(--s2);
+  height: 30px;
+  padding: 0 var(--s3);
+  line-height: 30px;
+  border-top: 1px solid var(--line-subtle);
+  border-bottom: 1px solid var(--line-subtle);
+  background: var(--inset);
+}
+.bk-mid {
+  font-size: var(--fs-lg) !important;
+  font-weight: 600;
+  color: var(--text);
+  margin-right: auto;
+}
+.bk-spread-k {
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+}
+.bk-spread .num {
+  font-size: var(--fs-xs);
+}
+.bk-status {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 6px var(--s3);
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+  background: var(--panel);
+  border-top: 1px solid var(--line-subtle);
+}
+
+.bk-replay {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s3);
+  padding: var(--s4) var(--s3);
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+}
+.bk-replay p {
+  margin: 0;
+}
+
+/* Below 1280 px the grid rows size to content, so the book sets its own height. */
+@media (max-width: 1279px) {
+  .bk {
+    position: relative;
+    inset: auto;
+    height: 420px;
+  }
+}

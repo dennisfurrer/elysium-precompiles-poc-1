@@ -1,0 +1,69 @@
+/* Chart panel: the canvas fills the body; the OHLC readout sits over its top left corner. */
+
+.ch {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.ch-canvas {
+  display: block;
+  cursor: crosshair;
+  touch-action: pan-y;
+  user-select: none;
+}
+.ch-canvas.dragging {
+  cursor: grabbing;
+}
+.ch-legend {
+  position: absolute;
+  top: 6px;
+  left: var(--s3);
+  right: 72px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px var(--s3);
+  pointer-events: none;
+  font-size: var(--fs-xs);
+}
+.ch-legend b {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text);
+}
+.ch-kv {
+  display: inline-flex;
+  gap: 4px;
+}
+.ch-kv i {
+  font-style: normal;
+  color: var(--text-3);
+}
+.ch-legend .num {
+  font-size: var(--fs-xs);
+}
+.ch-note {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--s4);
+  color: var(--text-3);
+  font-size: var(--fs-sm);
+  text-align: center;
+  pointer-events: none;
+}
+
+/* Below 1280 px the grid rows size to content, so the chart sets its own height. */
+@media (max-width: 1279px) {
+  .ch {
+    position: relative;
+    inset: auto;
+    height: 444px;
+  }
+}
+@media (max-width: 759px) {
+  .ch {
+    height: 340px;
+  }
+}

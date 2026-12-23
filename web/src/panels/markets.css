@@ -1,0 +1,154 @@
+/* Markets panel. Narrow (the 232 px desktop column): two lines a row, name and volume on the
+   left, mid and 24 h change on the right, funding under the change. From 420 px wide: one line
+   a row with five columns. */
+
+.mk {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+.mk-note {
+  padding: var(--s2) var(--s3);
+  font-size: var(--fs-xs);
+  color: var(--text-2);
+  border-bottom: 1px solid var(--line-subtle);
+}
+.mk-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.mk-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "name mid"
+    "sub chg";
+  column-gap: var(--s2);
+  row-gap: 2px;
+  align-items: baseline;
+  width: 100%;
+  padding: 6px var(--s3) 6px calc(var(--s3) - 2px);
+  border: 0;
+  border-left: 2px solid transparent;
+  border-bottom: 1px solid var(--line-subtle);
+  background: transparent;
+  text-align: left;
+  color: var(--text);
+}
+.mk-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding-top: 6px;
+  padding-bottom: 6px;
+  background: var(--panel);
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+}
+.mk-head > span,
+.mk-head .mk-sub > span {
+  font-family: var(--sans);
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+}
+.mk-item {
+  cursor: pointer;
+}
+.mk-item:hover {
+  background: var(--hover);
+}
+.mk-item[aria-selected="true"] {
+  background: var(--on);
+  border-left-color: var(--text);
+}
+
+.mk-name {
+  grid-area: name;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+.mk-name b {
+  font-size: var(--fs-md);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mk-lev {
+  padding: 0 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-input);
+  font-size: 10px;
+  line-height: 14px;
+  color: var(--text-3);
+}
+.mk-mid {
+  grid-area: mid;
+  justify-self: end;
+  padding: 0 2px;
+  border-radius: 2px;
+  font-size: var(--fs-md);
+  font-weight: 500;
+  color: var(--text);
+}
+.mk-chg {
+  grid-area: chg;
+  justify-self: end;
+  font-size: var(--fs-xs);
+  color: var(--text-2);
+}
+.mk-sub {
+  grid-area: sub;
+  display: flex;
+  gap: var(--s2);
+  min-width: 0;
+  white-space: nowrap;
+}
+.mk-vol,
+.mk-fund {
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+}
+.mk-fund::before {
+  content: "F ";
+}
+.mk-head .mk-fund::before {
+  content: "";
+}
+.mk-head .mk-fund {
+  display: none;
+}
+
+@container (min-width: 420px) {
+  .mk-row {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 0.8fr) minmax(0, 0.9fr) minmax(0, 0.9fr);
+    grid-template-areas: "name mid chg vol fund";
+    align-items: center;
+  }
+  .mk-sub {
+    display: contents;
+  }
+  .mk-vol {
+    grid-area: vol;
+    justify-self: end;
+  }
+  .mk-fund {
+    grid-area: fund;
+    justify-self: end;
+  }
+  .mk-fund::before {
+    content: "";
+  }
+  .mk-head .mk-fund {
+    display: inline;
+  }
+  .mk-chg,
+  .mk-vol,
+  .mk-fund {
+    font-size: var(--fs-sm);
+  }
+}
